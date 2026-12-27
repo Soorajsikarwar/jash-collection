@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jash Collection — Curated Men's Fashion in Midhakur, Fatehpur Sikri Road, Agra. Shop Casuals, Formals, Ethnic Wear, and Denim." />
+  <title>Jash Collection | Men's Fashion — Agra</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">JASH <span>COLLECTION</span></a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#collection">Collection</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Visit Us</a>
+        <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="btn-insta">
+          @jash_collection_agra
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="tag">New in Agra • Est. 2026</span>
+      <h1>Elevate Your Everyday Style.</h1>
+      <p>
+        Curated men's wear blending modern trends with timeless comfort. From sharp formals and casual streetwear to festive ethnic collections.
+      </p>
+      <div class="hero-buttons">
+        <a href="#collection" class="btn-primary">Explore Collection</a>
+        <a href="#contact" class="btn-outline">Visit Store</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Section -->
+  <section id="collection" class="section container">
+    <div class="section-header">
+      <span class="tag">Curated Menswear</span>
+      <h2>Our Collection</h2>
+      <p>Browse by category. Tap "Inquire on WhatsApp" on any item to check size availability or reserve it for store pickup.</p>
+    </div>
+
+    <!-- Category Filter Buttons -->
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="casuals">Casuals</button>
+      <button class="filter-btn" data-category="formals">Formals</button>
+      <button class="filter-btn" data-category="ethnic">Ethnic & Festive</button>
+      <button class="filter-btn" data-category="denim">Denim & Bottoms</button>
+    </div>
+
+    <!-- Product Grid (Populated by script.js) -->
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <!-- About & Owners Section -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-img-wrap">
+        <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80" alt="Jash Collection Store Interior" />
+      </div>
+      <div class="about-text">
+        <span class="tag">About The Store</span>
+        <h2>Crafted for the Modern Man in Agra</h2>
+        <p>
+          Founded by <strong>Manvendra Solanki</strong> and <strong>Sunny Solanki</strong>, Jash Collection brings handpicked fabrics, trending fits, and honest pricing to Midhakur, Agra. Whether you are dressing for a wedding, an office day, or a weekend outing, we help you look your sharpest.
+        </p>
+        <div class="owners-meta">
+          <div>
+            <small>Founders</small>
+            <p><strong>Manvendra Solanki</strong></p>
+            <p><strong>Sunny Solanki</strong></p>
+          </div>
+          <div>
+            <small>Location</small>
+            <p><strong>Midhakur, Agra</strong></p>
+            <p>Fatehpur Sikri Road</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Banner -->
+  <section class="insta-banner">
+    <div class="container">
+      <span class="tag">Daily New Arrivals</span>
+      <h2>Follow Us on Instagram</h2>
+      <p>Get first looks at fresh stock, outfit styling Reels, and exclusive in-store offers.</p>
+      <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="btn-white">
+        Follow @jash_collection_agra
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section container">
+    <div class="section-header">
+      <span class="tag">Get In Touch</span>
+      <h2>Visit Jash Collection</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Store Address</h3>
+        <p>
+          Jash Collection<br />
+          Midhakur, Fatehpur Sikri Road<br />
+          Agra, Uttar Pradesh
+        </p>
+        <a href="https://www.google.com/maps/search/?api=1&query=Midhakur+Fatehpur+Sikri+Road+Agra" target="_blank" rel="noopener" class="text-link">
+          Open in Google Maps →
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <h3>Call or WhatsApp</h3>
+        <p>Reach out directly for sizes, bulk orders, or store timings.</p>
+        <p class="phone-line"><a href="tel:+917505666838">📞 +91 75056 66838</a></p>
+        <p class="phone-line"><a href="tel:+918077015271">📞 +91 80770 15271</a></p>
+      </div>
+
+      <div class="contact-card">
+        <h3>Store Owners</h3>
+        <p><strong>Manvendra Solanki</strong><br /><strong>Sunny Solanki</strong></p>
+        <small class="social-label">Instagram</small>
+        <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="text-link">
+          @jash_collection_agra
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 Jash Collection, Midhakur, Agra. All rights reserved.</p>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
