@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Jash Collection — Curated Men's Fashion in Midhakur, Fatehpur Sikri Road, Agra. Shop Casuals, Formals, Ethnic Wear, and Denim." />
+  <meta name="description" content="Jash Collection — Curated Men's Fashion in Midhakur, Fatehpur Sikri Road, Agra. Shop Shirts, Pants, Jackets, T-shirts, Trousers, and Hoodies." />
   <title>Jash Collection | Men's Fashion — Agra</title>
 
   <!-- Google Fonts -->
@@ -17,15 +17,16 @@
 <body>
 
   <!-- Navigation -->
-  <header class="navbar">
+  <header class="navbar" id="navbar">
     <div class="container nav-content">
       <a href="#" class="logo">JASH <span>COLLECTION</span></a>
 
       <nav class="nav-links" id="nav-links">
         <a href="#collection">Collection</a>
         <a href="#about">Our Story</a>
+        <a href="#reviews">Reviews</a>
         <a href="#contact">Visit Us</a>
-        <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="btn-insta">
+        <a href="https://www.instagram.com/jash_collection_agra/" target="_blank" rel="noopener" class="btn-insta">
           @jash_collection_agra
         </a>
       </nav>
@@ -38,12 +39,12 @@
   <section class="hero">
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <span class="tag">New in Agra • Est. 2026</span>
-      <h1>Elevate Your Everyday Style.</h1>
-      <p>
-        Curated men's wear blending modern trends with timeless comfort. From sharp formals and casual streetwear to festive ethnic collections.
+      <span class="tag hero-anim">New in Agra • Est. 2026</span>
+      <h1 class="hero-anim delay-1">Elevate Your Everyday Style.</h1>
+      <p class="hero-anim delay-2">
+        Curated men's wear blending modern trends with timeless comfort. Explore our latest Shirts, Pants, Jackets, T-shirts, Trousers, and Hoodies.
       </p>
-      <div class="hero-buttons">
+      <div class="hero-buttons hero-anim delay-3">
         <a href="#collection" class="btn-primary">Explore Collection</a>
         <a href="#contact" class="btn-outline">Visit Store</a>
       </div>
@@ -52,19 +53,21 @@
 
   <!-- Collection Section -->
   <section id="collection" class="section container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="tag">Curated Menswear</span>
       <h2>Our Collection</h2>
-      <p>Browse by category. Tap "Inquire on WhatsApp" on any item to check size availability or reserve it for store pickup.</p>
+      <p>Select a category below. Tap "Inquire on WhatsApp" on any item to check size availability or reserve it for store pickup.</p>
     </div>
 
-    <!-- Category Filter Buttons -->
-    <div class="filter-bar" id="filter-bar">
+    <!-- Animated Category Filter Bar -->
+    <div class="filter-bar reveal" id="filter-bar">
       <button class="filter-btn active" data-category="all">All</button>
-      <button class="filter-btn" data-category="casuals">Casuals</button>
-      <button class="filter-btn" data-category="formals">Formals</button>
-      <button class="filter-btn" data-category="ethnic">Ethnic & Festive</button>
-      <button class="filter-btn" data-category="denim">Denim & Bottoms</button>
+      <button class="filter-btn" data-category="shirts">Shirts</button>
+      <button class="filter-btn" data-category="pants">Pants</button>
+      <button class="filter-btn" data-category="jackets">Jackets</button>
+      <button class="filter-btn" data-category="tshirts">T-shirts</button>
+      <button class="filter-btn" data-category="trousers">Trousers</button>
+      <button class="filter-btn" data-category="hoodies">Hoodies</button>
     </div>
 
     <!-- Product Grid (Populated by script.js) -->
@@ -74,10 +77,10 @@
   <!-- About & Owners Section -->
   <section id="about" class="about-section">
     <div class="container about-grid">
-      <div class="about-img-wrap">
+      <div class="about-img-wrap reveal">
         <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80" alt="Jash Collection Store Interior" />
       </div>
-      <div class="about-text">
+      <div class="about-text reveal">
         <span class="tag">About The Store</span>
         <h2>Crafted for the Modern Man in Agra</h2>
         <p>
@@ -99,13 +102,46 @@
     </div>
   </section>
 
+  <!-- Reviews & Feedback Section -->
+  <section id="reviews" class="section container">
+    <div class="section-header reveal">
+      <span class="tag">Customer Love</span>
+      <h2>Reviews & Feedback</h2>
+      <p>See what our customers in Agra say about Jash Collection, or share your own experience.</p>
+    </div>
+
+    <!-- Reviews Grid (Populated by script.js) -->
+    <div class="reviews-grid" id="reviews-grid"></div>
+
+    <!-- Feedback Form -->
+    <div class="feedback-box reveal">
+      <h3>Leave Your Feedback</h3>
+      <p>Visited our store recently? Drop a quick review below!</p>
+      <form id="review-form" class="review-form">
+        <div class="form-row">
+          <input type="text" id="reviewer-name" placeholder="Your Name" required />
+          <select id="reviewer-rating" required>
+            <option value="5">★★★★★ (5/5 — Excellent)</option>
+            <option value="4">★★★★☆ (4/5 — Great)</option>
+            <option value="3">★★★☆☆ (3/5 — Good)</option>
+            <option value="2">★★☆☆☆ (2/5 — Fair)</option>
+            <option value="1">★☆☆☆☆ (1/5 — Needs Improvement)</option>
+          </select>
+        </div>
+        <textarea id="reviewer-comment" rows="3" placeholder="Tell us about the fabric, fit, or service..." required></textarea>
+        <button type="submit" class="btn-primary submit-btn">Submit Review</button>
+        <p id="review-status" class="review-status"></p>
+      </form>
+    </div>
+  </section>
+
   <!-- Instagram Banner -->
-  <section class="insta-banner">
+  <section class="insta-banner reveal">
     <div class="container">
       <span class="tag">Daily New Arrivals</span>
       <h2>Follow Us on Instagram</h2>
       <p>Get first looks at fresh stock, outfit styling Reels, and exclusive in-store offers.</p>
-      <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="btn-white">
+      <a href="https://www.instagram.com/jash_collection_agra/" target="_blank" rel="noopener" class="btn-white">
         Follow @jash_collection_agra
       </a>
     </div>
@@ -113,13 +149,13 @@
 
   <!-- Contact Section -->
   <section id="contact" class="section container">
-    <div class="section-header">
+    <div class="section-header reveal">
       <span class="tag">Get In Touch</span>
       <h2>Visit Jash Collection</h2>
     </div>
 
     <div class="contact-grid">
-      <div class="contact-card">
+      <div class="contact-card reveal">
         <h3>Store Address</h3>
         <p>
           Jash Collection<br />
@@ -131,18 +167,18 @@
         </a>
       </div>
 
-      <div class="contact-card">
+      <div class="contact-card reveal">
         <h3>Call or WhatsApp</h3>
         <p>Reach out directly for sizes, bulk orders, or store timings.</p>
         <p class="phone-line"><a href="tel:+917505666838">📞 +91 75056 66838</a></p>
         <p class="phone-line"><a href="tel:+918077015271">📞 +91 80770 15271</a></p>
       </div>
 
-      <div class="contact-card">
+      <div class="contact-card reveal">
         <h3>Store Owners</h3>
         <p><strong>Manvendra Solanki</strong><br /><strong>Sunny Solanki</strong></p>
         <small class="social-label">Instagram</small>
-        <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="text-link">
+        <a href="https://www.instagram.com/jash_collection_agra/" target="_blank" rel="noopener" class="text-link">
           @jash_collection_agra
         </a>
       </div>
