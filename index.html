@@ -26,7 +26,7 @@
         <a href="#about">Our Story</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Visit Us</a>
-        <a href="https://www.instagram.com/jash_collection_agra/" target="_blank" rel="noopener" class="btn-insta">
+        <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="btn-insta">
           @jash_collection_agra
         </a>
       </nav>
@@ -35,43 +35,138 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero Section (Grounded Studio Split + Trust Bar) -->
   <section class="hero">
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <span class="tag hero-anim">New in Agra • Est. 2026</span>
-      <h1 class="hero-anim delay-1">Elevate Your Everyday Style.</h1>
-      <p class="hero-anim delay-2">
-        Curated men's wear blending modern trends with timeless comfort. Explore our latest Shirts, Pants, Jackets, T-shirts, Trousers, and Hoodies.
-      </p>
-      <div class="hero-buttons hero-anim delay-3">
-        <a href="#collection" class="btn-primary">Explore Collection</a>
-        <a href="#contact" class="btn-outline">Visit Store</a>
+    <div class="container hero-split">
+      <!-- Left: Brand Message & Trust -->
+      <div class="hero-left">
+        <span class="tag hero-anim">Midhakur, Agra • Est. 2026</span>
+        <h1 class="hero-anim delay-1">Sharp Menswear.<br />Honest Pricing.</h1>
+        <p class="hero-anim delay-2">
+          Handpicked Shirts, Pants, Jackets, T-shirts, Trousers, and Hoodies—crafted for everyday comfort and standout style.
+        </p>
+        <div class="hero-buttons hero-anim delay-3">
+          <a href="#collection" class="btn-primary">Explore Collection</a>
+          <a href="#contact" class="btn-outline">Visit Our Store</a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-bar hero-anim delay-3">
+          <div class="trust-item">
+            <strong>✓ 100% Quality Fabric</strong>
+            <span>Handpicked stock</span>
+          </div>
+          <div class="trust-item">
+            <strong>✓ In-Store Trial</strong>
+            <span>Perfect fit guaranteed</span>
+          </div>
+          <div class="trust-item">
+            <strong>✓ Direct WhatsApp</strong>
+            <span>Instant size check</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Grounded Transparent Mannequins -->
+      <div class="hero-right hero-anim delay-2">
+        <div class="hero-img-card">
+          <img src="images/hero-mannequins.png" alt="Jash Collection Men's Fashion Mannequins" />
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Collection Section -->
+  <!-- Collection Section (Auto-Sliding Frosted-Glass Categories) -->
   <section id="collection" class="section container">
     <div class="section-header reveal">
       <span class="tag">Curated Menswear</span>
-      <h2>Our Collection</h2>
-      <p>Select a category below. Tap "Inquire on WhatsApp" on any item to check size availability or reserve it for store pickup.</p>
+      <h2>Explore by Category</h2>
+      <p>Slide through our categories and tap any block to view the collection.</p>
     </div>
 
-    <!-- Animated Category Filter Bar -->
-    <div class="filter-bar reveal" id="filter-bar">
-      <button class="filter-btn active" data-category="all">All</button>
-      <button class="filter-btn" data-category="shirts">Shirts</button>
-      <button class="filter-btn" data-category="pants">Pants</button>
-      <button class="filter-btn" data-category="jackets">Jackets</button>
-      <button class="filter-btn" data-category="tshirts">T-shirts</button>
-      <button class="filter-btn" data-category="trousers">Trousers</button>
-      <button class="filter-btn" data-category="hoodies">Hoodies</button>
+    <!-- Search Bar -->
+    <div class="search-wrap reveal">
+      <input
+        type="text"
+        id="search-input"
+        class="search-input"
+        placeholder="Search shirts, pants, jackets, hoodies..."
+        aria-label="Search clothes"
+      />
     </div>
 
-    <!-- Product Grid (Populated by script.js) -->
+    <!-- Sliding Category Window -->
+    <div class="slider-wrapper reveal">
+      <button class="slider-arrow prev" id="slide-prev" aria-label="Previous categories">‹</button>
+
+      <div class="category-slider" id="category-slider">
+        <div class="cat-slide" data-category="shirts">
+          <img class="cat-bg-img" src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80" alt="Shirts" />
+          <div class="cat-glass">
+            <h3>Shirts</h3>
+            <span class="cat-cta">View Collection →</span>
+          </div>
+        </div>
+
+        <div class="cat-slide" data-category="pants">
+          <img class="cat-bg-img" src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80" alt="Pants" />
+          <div class="cat-glass">
+            <h3>Pants</h3>
+            <span class="cat-cta">View Collection →</span>
+          </div>
+        </div>
+
+        <div class="cat-slide" data-category="jackets">
+          <img class="cat-bg-img" src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80" alt="Jackets" />
+          <div class="cat-glass">
+            <h3>Jackets</h3>
+            <span class="cat-cta">View Collection →</span>
+          </div>
+        </div>
+
+        <div class="cat-slide" data-category="tshirts">
+          <img class="cat-bg-img" src="https://images.unsplash.com/photo-1626497764746-6dc36546b388?auto=format&fit=crop&w=600&q=80" alt="T-shirts" />
+          <div class="cat-glass">
+            <h3>T-shirts</h3>
+            <span class="cat-cta">View Collection →</span>
+          </div>
+        </div>
+
+        <div class="cat-slide" data-category="trousers">
+          <img class="cat-bg-img" src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80" alt="Trousers" />
+          <div class="cat-glass">
+            <h3>Trousers</h3>
+            <span class="cat-cta">View Collection →</span>
+          </div>
+        </div>
+
+        <div class="cat-slide" data-category="hoodies">
+          <img class="cat-bg-img" src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80" alt="Hoodies" />
+          <div class="cat-glass">
+            <h3>Hoodies</h3>
+            <span class="cat-cta">View Collection →</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="slider-arrow next" id="slide-next" aria-label="Next categories">›</button>
+    </div>
+
+    <!-- Active Category Bar (Hidden until a category is clicked) -->
+    <div class="active-cat-bar" id="active-cat-bar" style="display: none;">
+      <h3 id="active-cat-title">Shirts</h3>
+      <button id="close-cat-btn" class="close-cat-btn">✕ Hide Collection</button>
+    </div>
+
+    <!-- Product Grid (Hidden on initial load; appears when a category is selected) -->
     <div class="product-grid" id="product-grid"></div>
+
+    <!-- Load More Button -->
+    <div class="load-more-wrap">
+      <button id="load-more-btn" class="btn-outline" style="display: none;">
+        Load More Collection
+      </button>
+    </div>
   </section>
 
   <!-- About & Owners Section -->
@@ -141,7 +236,7 @@
       <span class="tag">Daily New Arrivals</span>
       <h2>Follow Us on Instagram</h2>
       <p>Get first looks at fresh stock, outfit styling Reels, and exclusive in-store offers.</p>
-      <a href="https://www.instagram.com/jash_collection_agra/" target="_blank" rel="noopener" class="btn-white">
+      <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="btn-white">
         Follow @jash_collection_agra
       </a>
     </div>
@@ -162,7 +257,7 @@
           Midhakur, Fatehpur Sikri Road<br />
           Agra, Uttar Pradesh
         </p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Midhakur+Fatehpur+Sikri+Road+Agra" target="_blank" rel="noopener" class="text-link">
+        <a href="https://www.google.com/maps/search/?api=1&query=Midhakur,+Fatehpur+Sikri+Road,+Agra" target="_blank" rel="noopener" class="text-link">
           Open in Google Maps →
         </a>
       </div>
@@ -178,7 +273,7 @@
         <h3>Store Owners</h3>
         <p><strong>Manvendra Solanki</strong><br /><strong>Sunny Solanki</strong></p>
         <small class="social-label">Instagram</small>
-        <a href="https://www.instagram.com/jash_collection_agra/" target="_blank" rel="noopener" class="text-link">
+        <a href="https://instagram.com/jash_collection_agra" target="_blank" rel="noopener" class="text-link">
           @jash_collection_agra
         </a>
       </div>
