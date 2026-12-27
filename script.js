@@ -138,7 +138,7 @@ const revealObserver = new IntersectionObserver(
 );
 revealElements.forEach(el => revealObserver.observe(el));
 
-// --- Reviews & Feedback Logic ---
+// --- Reviews & Feedback Logic (with WhatsApp Notification) ---
 const defaultReviews = [
   {
     name: "Rohit Sharma",
@@ -191,14 +191,25 @@ reviewForm.addEventListener("submit", e => {
 
   if (!name || !comment) return;
 
+  // 1. Show on screen immediately
   const reviews = getReviews();
   reviews.unshift({ name, rating, comment });
   localStorage.setItem("jash_reviews", JSON.stringify(reviews));
-
   renderReviews();
+
+  // 2. Send to shop owner's WhatsApp
+  const stars = "⭐".repeat(rating);
+  const waMessage = encodeURIComponent(
+    `*New Customer Review — Jash Collection*\n\n` +
+    `*Name:* ${name}\n` +
+    `*Rating:* ${stars} (${rating}/5)\n` +
+    `*Feedback:* ${comment}`
+  );
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`, "_blank");
+
   reviewForm.reset();
-  reviewStatus.textContent = "Thank you! Your review has been added.";
-  setTimeout(() => (reviewStatus.textContent = ""), 4000);
+  reviewStatus.textContent = "Thank you! Opening WhatsApp to send your review...";
+  setTimeout(() => (reviewStatus.textContent = ""), 5000);
 });
 
 // Initial renders
