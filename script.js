@@ -1,6 +1,8 @@
 const WHATSAPP_NUMBER = "917505666838";
+const SHEET_CSV_URL = "PASTE_YOUR_GOOGLE_SHEET_CSV_LINK_HERE";
 
-const products = [
+// Fallback products (used only if Google Sheet link is not set or fails to load)
+const defaultProducts = [
   {
     name: "Oversized Cotton Linen Shirt",
     category: "shirts",
@@ -59,6 +61,137 @@ const products = [
   }
 ];
 
+let products = [...defaultProducts];
+
+const CATEGORY_LABELS = {
+  shirts: "Shirts",
+  pants: "Pants",
+  jackets: "Jackets",
+  tshirts: "T-shirts",
+  trousers: "Trousers",
+  hoodies: "Hoodies"
+};
+
+function normalizeCategory(raw) {
+  const cleaned = (raw || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (cleaned === "shirt" || cleaned === "shirts") return "shirts";
+  if (cleaned === "pant" || cleaned === "pants") return "pants";
+  if (cleaned === "jacket" || cleaned === "jackets") return "jackets";
+  if (cleaned === "tshirt" || cleaned === "tshirts" || cleaned === "tee" || cleaned === "tees") return "tshirts";
+  if (cleaned === "trouser" || cleaned === "trousers") return "trousers";
+  if (cleaned === "hoodie" || cleaned === "hoodies") return "hoodies";
+  return cleaned;
+}
+
+function formatPrice(raw) {
+  const p = (raw || "").trim();
+  if (!p) return "Ask for Price";
+  return p.startsWith("₹") ? p : `₹${p}`;
+}
+
+function formatImageUrl(raw) {
+  const url = (raw || "").trim();
+  // Automatically converts public Google Drive file links into direct image links
+  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  if (driveMatch) {
+    return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  }
+  return url || "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=600&q=80";
+}
+
+// Handles commas inside quotes (e.g. "₹1,199") properly
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    const nextChar = text[i + 1];
+
+    if (inQuotes) {
+      if (char === '"' && nextChar === '"') {
+        field += '"';
+        i++;
+      } else if (char === '"') {
+        inQuotes = false;
+      } else {
+        field += char;
+      }
+    } else {
+      if (char === '"') {
+        inQuotes = true;
+      } else if (char === ",") {
+        row.push(field.trim());
+        field = "";
+      } else if (char === "\r" && nextChar === "\n") {
+        row.push(field.trim());
+        rows.push(row);
+        row = [];
+        field = "";
+        i++;
+      } else if (char === "\n" || char === "\r") {
+        row.push(field.trim());
+        rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += char;
+      }
+    }
+  }
+
+  if (field.length > 0 || row.length > 0) {
+    row.push(field.trim());
+    rows.push(row);
+  }
+  return rows;
+}
+
+async function loadProductsFromSheet() {
+  if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("PASTE_YOUR_GOOGLE_SHEET")) return;
+
+  try {
+    const cacheBuster = (SHEET_CSV_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
+    const res = await fetch(SHEET_CSV_URL + cacheBuster);
+    if (!res.ok) throw new Error("Failed to fetch sheet");
+
+    const csvText = await res.text();
+    const rows = parseCSV(csvText);
+    if (rows.length < 2) return;
+
+    const headers = rows[0].map(h => h.toLowerCase().trim());
+    const nameIdx = headers.indexOf("name");
+    const catIdx = headers.indexOf("category");
+    const priceIdx = headers.indexOf("price");
+    const badgeIdx = headers.indexOf("badge");
+    const imgIdx = headers.indexOf("image");
+
+    const loaded = rows
+      .slice(1)
+      .filter(r => r[nameIdx] && r[nameIdx].trim() !== "")
+      .map(r => {
+        const cat = normalizeCategory(r[catIdx]);
+        return {
+          name: r[nameIdx].trim(),
+          category: cat,
+          label: CATEGORY_LABELS[cat] || (r[catIdx] || "Collection").trim(),
+          price: formatPrice(r[priceIdx]),
+          badge: badgeIdx !== -1 ? (r[badgeIdx] || "").trim() : "",
+          image: formatImageUrl(r[imgIdx])
+        };
+      });
+
+    if (loaded.length > 0) {
+      products = loaded;
+      renderProducts();
+    }
+  } catch (err) {
+    console.error("Could not load Google Sheet inventory, using fallback:", err);
+  }
+}
+
 const ITEMS_PER_PAGE = 6;
 let currentCategory = null; // null = show ONLY categories on initial load
 let currentSearch = "";
@@ -106,10 +239,10 @@ function renderProducts() {
   activeCatBar.style.display = "flex";
   activeCatTitle.textContent = currentSearch
     ? `Search results for "${currentSearch}"`
-    : toShow[0]?.label || currentCategory.toUpperCase();
+    : CATEGORY_LABELS[currentCategory] || currentCategory.toUpperCase();
 
   if (toShow.length === 0) {
-    grid.innerHTML = `<p class="empty-state">No clothes found. Try another category or keyword.</p>`;
+    grid.innerHTML = `<p class="empty-state">No clothes found in this category yet. Check back soon!</p>`;
     loadMoreBtn.style.display = "none";
     return;
   }
@@ -194,7 +327,6 @@ categorySlider.addEventListener("touchend", () => {
   }, 3000);
 });
 
-// Click a category slide: stop sliding, highlight it, and open its clothes
 catSlides.forEach(slide => {
   slide.addEventListener("click", () => {
     catSlides.forEach(s => s.classList.remove("active"));
@@ -210,7 +342,6 @@ catSlides.forEach(slide => {
   });
 });
 
-// Close / hide collection and resume auto-sliding
 closeCatBtn.addEventListener("click", () => {
   currentCategory = null;
   currentSearch = "";
@@ -221,7 +352,6 @@ closeCatBtn.addEventListener("click", () => {
   renderProducts();
 });
 
-// Slider left/right arrow controls
 slidePrev.addEventListener("click", () => {
   const slideWidth = catSlides[0].offsetWidth + 20;
   categorySlider.scrollBy({ left: -slideWidth, behavior: "smooth" });
@@ -232,7 +362,6 @@ slideNext.addEventListener("click", () => {
   categorySlider.scrollBy({ left: slideWidth, behavior: "smooth" });
 });
 
-// Live search
 searchInput.addEventListener("input", e => {
   currentSearch = e.target.value.trim();
   if (currentSearch) {
@@ -244,13 +373,11 @@ searchInput.addEventListener("input", e => {
   renderProducts();
 });
 
-// Load More
 loadMoreBtn.addEventListener("click", () => {
   visibleCount += ITEMS_PER_PAGE;
   renderProducts();
 });
 
-// Mobile menu toggle
 menuToggle.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 });
@@ -259,12 +386,10 @@ navLinks.querySelectorAll("a").forEach(link => {
   link.addEventListener("click", () => navLinks.classList.remove("open"));
 });
 
-// Navbar shadow on scroll
 window.addEventListener("scroll", () => {
   navbar.classList.toggle("scrolled", window.scrollY > 20);
 });
 
-// Scroll-reveal observer for sections
 const revealElements = document.querySelectorAll(".reveal");
 const revealObserver = new IntersectionObserver(
   entries => {
@@ -354,3 +479,4 @@ reviewForm.addEventListener("submit", e => {
 // Initial setup
 renderReviews();
 startAutoSlide();
+loadProductsFromSheet();
