@@ -1,5 +1,5 @@
 const WHATSAPP_NUMBER = "917505666838";
-const SHEET_CSV_URL = "PASTE_YOUR_GOOGLE_SHEET_CSV_LINK_HERE";
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQpQ3H9icQFheJ1C4X41v5IHk3zcSn4pmu2SIz_yhm_kWJWdmfVCo_mjGsDMIdCwnbYvDxMsfiTjvF6/pub?output=csv";
 
 // Fallback products (used only if Google Sheet link is not set or fails to load)
 const defaultProducts = [
@@ -91,10 +91,9 @@ function formatPrice(raw) {
 
 function formatImageUrl(raw) {
   const url = (raw || "").trim();
-  // Automatically converts public Google Drive file links into direct image links
-  const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
   if (driveMatch) {
-    return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+    return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
   }
   return url || "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=600&q=80";
 }
@@ -258,7 +257,7 @@ function renderProducts() {
     card.style.animationDelay = `${(index % ITEMS_PER_PAGE) * 0.06}s`;
     card.innerHTML = `
       <div class="product-img-wrap">
-        <img src="${item.image}" alt="${item.name}" loading="lazy" />
+        <img src="${item.image}" alt="${item.name}" loading="lazy" referrerpolicy="no-referrer" /> <!-- UPDATED LINE -->
         ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
       </div>
       <div class="product-info">
